@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>하루한시</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#b4584d">
+<meta name="theme-color" content="#efe4cf">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="하루한시">
@@ -19,7 +19,7 @@
 /* layout idea: one reading column on a pale paper ground; poem set in a serif, controls in a sans; a red seal marks a finished transcription */
 :root{
   --paper:#ffffff; --card:#ffffff; --ink:#2f2b28; --muted:#6e6761; --line:#e2d3cd;
-  --accent:#4a433d; --accent-ink:#ffffff; --fill:#e6cdb5; --fill-ink:#35291f; --fill-soft:#f7d8a5; --seal:#b4584d; --ok:#6b7a52;
+  --accent:#4a433d; --accent-ink:#ffffff; --fill:#e6cdb5; --fill-ink:#35291f; --fill-soft:#f7d8a5; --seal:#9a6b4b; --ok:#6b7a52;
   --serif:"Gowun Batang","Nanum Myeongjo","Noto Serif KR",serif;
   --sans:"Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:light;
@@ -127,15 +127,15 @@ textarea{width:100%;min-height:150px;border:1px solid var(--line);background:var
 
 #bdgM{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:20px}
 #bdgM.on{display:flex}
-#bdgM .bc{background:var(--bg,#fff);color:var(--ink,#222);border-radius:20px;padding:26px 22px 20px;max-width:340px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35)}
-#bdgM .bt{font-size:.8rem;color:#888;letter-spacing:.08em;margin-bottom:12px}
+#bdgM .bc{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:26px 22px 20px;max-width:340px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+#bdgM .bt{font-size:.8rem;color:var(--muted);letter-spacing:.08em;margin-bottom:12px}
 #bdgM .bm{width:84px;height:84px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-weight:700;position:relative}
 #bdgM .bm svg{width:54px;height:54px}
 #bdgM .bm .star{position:absolute;right:-6px;top:-6px;width:26px;height:26px;border-radius:50%;background:#e0b030;color:#fff;display:flex;align-items:center;justify-content:center}
 #bdgM .bn{font-weight:700;font-size:1.1rem}
-#bdgM .bq{margin:16px 0 4px;padding:12px 8px;border-top:1px solid #e5e0d6;border-bottom:1px solid #e5e0d6;line-height:1.8;font-size:1.02rem}
-#bdgM .bs{font-size:.8rem;color:#888;margin-bottom:14px}
-#bdgM button{min-height:44px;min-width:120px;border:0;border-radius:12px;background:#333;color:#fff;font-size:1rem;cursor:pointer}
+#bdgM .bq{margin:16px 0 4px;padding:12px 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);line-height:1.8;font-size:1.02rem}
+#bdgM .bs{font-size:.8rem;color:var(--muted);margin-bottom:14px}
+#bdgM button{min-height:44px;min-width:120px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-size:1rem;cursor:pointer}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#333;color:#fff;padding:11px 16px;border-radius:12px;font-size:.9rem;opacity:0;pointer-events:none;transition:.3s;z-index:50;max-width:88vw;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #focus{position:fixed;inset:0;z-index:40;background:#fff;color:#000;display:none;flex-direction:column}
@@ -159,8 +159,34 @@ textarea{width:100%;min-height:150px;border:1px solid var(--line);background:var
 @media (max-width:420px){ .title{font-size:1.4rem} .row{grid-template-columns:2.6rem 1fr auto;padding:12px 10px} }
 @media (prefers-reduced-motion:no-preference){ .bar i{transition:width .25s ease} }
 </style>
+<style>#revSaved,.rvt{white-space:pre-wrap;word-break:break-word}</style>
+<style id="tourCss">
+#tourB{position:fixed;inset:0;z-index:9000;display:none;pointer-events:none}
+#tourB.on{display:block}
+#tourB .bk{position:fixed;background:rgba(40,30,20,.6);pointer-events:auto}
+#tourB .ring{position:fixed;border:2px solid #f6efe1;border-radius:12px;pointer-events:none;box-shadow:0 0 0 3px rgba(122,90,62,.55)}
+body.touring #bdgM{align-items:flex-start;padding-top:10px}
+#tourB .tc{position:fixed;left:12px;right:12px;max-width:440px;margin:0 auto;background:#f6efe1;color:#4a3a2c;border-radius:16px;padding:16px 16px 12px;box-shadow:0 10px 40px rgba(0,0,0,.3);font-family:'Gowun Batang','Nanum Myeongjo','Noto Serif KR',serif;pointer-events:auto}
+#tourB .tn{font-size:.78rem;opacity:.65;margin:0 0 4px}
+#tourB h3{margin:0 0 6px;font-size:1.15rem}
+#tourB p.tb{margin:0;line-height:1.7;font-size:.98rem}
+#tourB p.ta{margin:8px 0 0;font-size:.9rem;font-weight:700;color:#7a5a3e}
+#tourB .tbt{display:flex;gap:8px;align-items:center;margin-top:12px}
+#tourB .tbt button{font:inherit;border:1px solid #cdbb9d;background:transparent;color:#4a3a2c;border-radius:10px;padding:9px 14px;min-height:42px}
+#tourB .tbt .pri{background:#7a5a3e;color:#fff;border-color:#7a5a3e;flex:1}
+#tourB .tbt .sk{border:0;opacity:.7;padding-left:2px;padding-right:8px}
+</style>
+<script>try{var th=localStorage.getItem('poem365-theme');if(th==='light'||th==='dark')document.documentElement.setAttribute('data-theme',th);}catch(e){}</script>
 </head>
 <body>
+<div id="splash" aria-hidden="true" style="position:fixed;inset:0;z-index:9999;background:#efe4cf;color:#5a4535;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s ease;font-family:'Gowun Batang','Nanum Myeongjo','Noto Serif KR',serif"><div style="font-size:2.4rem;font-weight:700;letter-spacing:.12em">하루한시</div><div style="margin-top:.7em;font-size:.95rem;opacity:.75">하루 한 편, 손으로 옮겨 쓰는 시</div></div>
+<script>
+(function(){var el=document.getElementById('splash');if(!el)return;var seen=false;try{seen=sessionStorage.getItem('hh-splash')==='1';sessionStorage.setItem('hh-splash','1');}catch(e){}
+if(seen){el.remove();return;}
+var hide=function(){el.style.opacity='0';setTimeout(function(){el.remove();},550);};
+setTimeout(hide,1100);})();
+</script>
+
 <div class="wrap">
   <header>
     <div class="brand">
@@ -206,7 +232,7 @@ textarea{width:100%;min-height:150px;border:1px solid var(--line);background:var
           <div class="revbtns" id="revBtns"><button class="btn" id="revGood" type="button" aria-pressed="false">좋았어요</button><button class="btn" id="revBad" type="button" aria-pressed="false">별로였어요</button></div>
           <div id="revWhyWrap" class="hidden">
             <label class="hint" id="revQ" for="revWhy" style="display:block;margin:10px 0 6px"></label>
-            <div class="stats" style="margin:0"><input class="search" id="revWhy" maxlength="60" autocomplete="off" style="flex:1" placeholder="짧게 적어 주세요 (60자까지)"><button class="btn primary" id="revSave" type="button">저장</button></div>
+            <div class="stats" style="margin:0;align-items:flex-end"><textarea class="search" id="revWhy" maxlength="500" rows="4" autocomplete="off" style="flex:1;resize:vertical;font:inherit;line-height:1.5" placeholder="자유롭게 적어 주세요 (500자까지)"></textarea><button class="btn primary" id="revSave" type="button">저장</button></div>
           </div>
           <p class="revsaved" id="revSaved"></p>
         </div>
@@ -253,6 +279,8 @@ textarea{width:100%;min-height:150px;border:1px solid var(--line);background:var
         <div class="opt" id="sizeOpt" role="group" aria-label="글자 크기"></div>
         <p class="hint">글꼴</p>
         <div class="opt" id="fontOpt" role="group" aria-label="글꼴"></div>
+        <p class="hint">화면 색</p>
+        <div class="opt" id="themeOpt" role="group" aria-label="화면 색"><button class="chip" type="button" data-th="auto" aria-pressed="false">자동</button><button class="chip" type="button" data-th="light" aria-pressed="false">밝게</button><button class="chip" type="button" data-th="dark" aria-pressed="false">어둡게</button></div>
         <p class="note" id="viewSample" style="font-size:1.1rem">나 보기가 역겨워 가실 때에는</p>
       </section>
       <section class="setsec" id="bgmBox" aria-labelledby="bgm-h">
@@ -418,7 +446,7 @@ function badgeModal(b){
 }
 function badgeAnnounce(list){const open=$('#bdgM')&&$('#bdgM').classList.contains('on');bq.push(...list);if(!open&&bq.length)badgeModal(bq.shift());}
 
-const BK_KEYS=['poem365-done','poem365-fav','poem365-start','poem365-dd','poem365-rev','poem365-badge','poem365-stk','poem365-size','poem365-font'];
+const BK_KEYS=['poem365-done','poem365-fav','poem365-start','poem365-dd','poem365-rev','poem365-badge','poem365-stk','poem365-size','poem365-font','poem365-theme'];
 function buildBackup(){
   const msg=t=>{$('#bkMsg').textContent=t;};let armed=false;
   $('#bkOut').addEventListener('click',()=>{
@@ -613,7 +641,7 @@ function pickRev(k){
 }
 function saveReview(){
   if(!pendingR)return;
-  rev[poems[idx].n]={r:pendingR,why:$('#revWhy').value.trim().slice(0,60),d:ymd(new Date())};
+  rev[poems[idx].n]={r:pendingR,why:$('#revWhy').value.trim().slice(0,500),d:ymd(new Date())};
   saveRev();updateRev();
 }
 
@@ -657,7 +685,7 @@ function renderCal(){
     if(ds.has(calSel)){
       det.appendChild(el('div','',p.poet+' · '+p.title));
       const rv=rev[p.n];
-      det.appendChild(el('div','note',rv?(rv.r==='good'?'좋았어요':'별로였어요')+(rv.why?' · '+rv.why:''):'남긴 감상이 없어요'));
+      det.appendChild(el('div','note rvt',rv?(rv.r==='good'?'좋았어요':'별로였어요')+(rv.why?' · '+rv.why:''):'남긴 감상이 없어요'));
     }else det.appendChild(el('div','note','필사하지 않은 날이에요'));
     box.appendChild(det);
   }
@@ -1005,7 +1033,10 @@ function buildBgm(){
   $('#bgmToggle').addEventListener('click',()=>{if(BGM.on)bgmStop();else if(!bgmStart())$('#bgmNow').textContent='이 기기에서는 소리를 낼 수 없어요.';});
   bgmUI();
 }
+function themeUI(){var t='auto';try{t=localStorage.getItem('poem365-theme')||'auto';}catch(e){}document.querySelectorAll('#themeOpt .chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.th===t)));}
+function themeSet(t){const r=document.documentElement;if(t==='light'||t==='dark')r.setAttribute('data-theme',t);else r.removeAttribute('data-theme');try{if(t==='auto')localStorage.removeItem('poem365-theme');else localStorage.setItem('poem365-theme',t);}catch(e){}themeUI();}
 function bindSettings(){
+  document.querySelectorAll('#themeOpt .chip').forEach(b=>b.addEventListener('click',()=>themeSet(b.dataset.th)));themeUI();
   $('#setBtn').addEventListener('click',()=>{
     const box=$('#setBox');box.classList.toggle('hidden');
     $('#setMsg').textContent=ADMIN?'관리자 모드가 켜져 있어요.':'';
@@ -1027,7 +1058,7 @@ function bind(){
   $('#revGood').addEventListener('click',()=>pickRev('good'));
   $('#revBad').addEventListener('click',()=>pickRev('bad'));
   $('#revSave').addEventListener('click',saveReview);
-  $('#revWhy').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveReview();}});
+  
   $('#cardBtn').addEventListener('click',openCardBox);
   $('#favOnly').addEventListener('click',()=>{favOnly=!favOnly;$('#favOnly').setAttribute('aria-pressed',String(favOnly));renderList();});
   $('#cardClose').addEventListener('click',()=>$('#cardBox').classList.add('hidden'));
@@ -1085,6 +1116,95 @@ fetch('poems.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json();
 </div>
 <script>
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){window.addEventListener('load',()=>{try{navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}});}
+</script>
+<div id="tourB" role="dialog" aria-label="사용법 안내"><div class="bk" id="k1"></div><div class="bk" id="k2"></div><div class="bk" id="k3"></div><div class="bk" id="k4"></div><div class="ring" id="kr"></div><div class="tc" id="tc"><p class="tn" id="tN"></p><h3 id="tH"></h3><p class="tb" id="tB"></p><p class="ta" id="tA"></p><div class="tbt"><button class="sk" id="tSk" type="button">그만 보기</button><button class="pri" id="tNx" type="button">다음</button></div></div></div>
+<script>
+(function(){
+function $(x){return document.querySelector(x);}
+function vis(el){return el&&el.getClientRects().length>0;}
+function tab(id){var t=$(id);if(t&&t.getAttribute('aria-selected')!=='true')t.click();}
+var ST=[
+{t:'하루한시',b:'하루 한 편씩 시를 읽고 손으로 따라 쓰는 앱이에요. 직접 눌러 보며 익혀 봐요.',pre:function(){tab('#tab-today');}},
+{sel:'#poemCard',t:'오늘의 시',b:'날마다 오늘의 시가 한 편 떠요.',pre:function(){tab('#tab-today');},cap:.5},
+{sel:'#heartBtn',data:1,t:'하트',b:'마음에 든 시에 눌러요.',a:'하트를 눌러 보세요',on:'click'},
+{sel:'#zoomBtn',t:'확대',b:'흰 바탕에 큰 글씨로 시만 보여 줘요.',a:'확대를 눌러 보세요',on:'click'},
+{sel:'#fClose',t:'닫기',b:'✕를 누르면 돌아와요.',a:'✕를 눌러 보세요',on:'click',skipIf:function(){return !vis($('#fClose'));},undo:function(){var f=$('#fClose');if(vis(f))f.click();}},
+{sel:'#cardBtn',t:'구절 카드',b:'마음에 드는 줄로 이미지 카드를 만들어요.',a:'구절 카드를 눌러 보세요',on:'click'},
+{sel:'#cardBox',skipIf:function(){return !vis($('#cardBox'));},t:'줄 고르기',b:'줄을 눌러 고르고(최대 8줄) \'카드 만들기\'를 누르면 완성돼요.',undo:function(){var c=$('#cardClose');if(vis(c))c.click();},cap:.55},
+{sel:'#doneBtn',data:1,t:'손필사 완료',b:'따라 쓴 뒤 눌러서 기록해요. 그날 오늘의 시에만 누를 수 있어요.',a:'눌러 보세요 (연습 기록은 나중에 지워져요)',on:'click',pre:function(){tab('#tab-today');},skipIf:function(){var d=$('#doneBtn');return FIRST&&d&&d.getAttribute('aria-pressed')==='true';}},
+{sel:'#bdgM .bc',on:'click:#bdgM button',skipIf:SKB,dyn:badgeTxt,cap:1,a:'확인을 눌러 보세요'},
+{sel:'#bdgM .bc',on:'click:#bdgM button',skipIf:SKB,dyn:badgeTxt,cap:1,a:'확인을 눌러 보세요'},
+{sel:'#bdgM .bc',on:'click:#bdgM button',skipIf:SKB,dyn:badgeTxt,cap:1,a:'확인을 눌러 보세요'},
+{sel:'#revBox',data:1,dyn:function(){return ['읽은 느낌','필사 후 \'좋았어요\'나 \'별로였어요\'를 남겨요. 쌓이면 내 취향이 돼요.'+(FIRST?'':' (필사 완료 뒤에 나와요.)')];},a:'둘 중 하나를 눌러 보세요',on:'click',cap:.5},
+{sel:'#revWhyWrap',data:1,skipIf:function(){return !vis($('#revWhyWrap'));},t:'이유 쓰기',b:'이유를 500자까지 적고 저장해요. 적지 않고 저장해도 돼요.',a:'적고 저장을 눌러 보세요',on:'click:#revSave',cap:.6},
+{sel:'#tab-list',t:'지난 시',b:'지나간 시를 다시 읽어요.',a:'지난 시 탭을 눌러 보세요',on:'click'},
+{sel:'#tab-cal',t:'달력',b:'필사한 날이 표시돼요.',a:'달력 탭을 눌러 보세요',on:'click'},
+{sel:'#tab-taste',t:'내 취향',b:'좋아하는 시인 결과와 뱃지를 볼 수 있어요.',a:'내 취향 탭을 눌러 보세요',on:'click'},
+{sel:'#badgeCard',t:'뱃지',b:'얻은 뱃지가 모여요. 회색은 아직 못 얻은 뱃지예요.',pre:function(){tab('#tab-taste');},cap:.55},
+{sel:'#setBtn',t:'설정',b:'글자, 음악, 백업 설정이 있어요.',a:'설정을 눌러 보세요',on:'click',pre:function(){tab('#tab-today');},skipIf:function(){return vis($('#viewBox'));}},
+{sel:'#viewBox',pre:function(){tab('#tab-today');var sb=$('#setBox');if(sb&&sb.classList.contains('hidden'))$('#setBtn').click();},t:'글자와 화면 색',b:'글자 크기, 글꼴, 화면 색(자동·밝게·어둡게)을 바꿔요.',a:'아무거나 눌러 보세요',cap:.6},
+{sel:'#bgmBox',t:'음악',b:'음악과 자연의 소리를 켤 수 있어요.',a:'재생 버튼을 눌러 보세요',on:'click:#bgmToggle',cap:.6},
+{sel:'#bkBox',t:'기록 백업',b:'기록을 글자로 저장해 두면 폰을 바꿔도 옮길 수 있어요.',cap:.6},
+{t:'끝',dyn:function(){return ['끝',FIRST?'연습 기록은 지우고 처음부터 시작해요. 이 안내는 설정의 \'사용법 다시 보기\'에서 다시 볼 수 있어요.':'이 안내는 설정의 \'사용법 다시 보기\'에서 다시 볼 수 있어요.'];},pre:function(){var sb=$('#setBox');if(sb&&!sb.classList.contains('hidden'))$('#setBtn').click();tab('#tab-today');window.scrollTo(0,0);}}
+];
+var FIRST=false;function SKB(){return !vis($('#bdgM .bc'));}
+function emptyData(){var ks=['poem365-done','poem365-fav','poem365-dd','poem365-rev','poem365-badge','poem365-stk'];try{for(var k=0;k<ks.length;k++){var v=localStorage.getItem(ks[k]);if(v&&v!=='[]'&&v!=='{}'&&v!=='null'){var o=JSON.parse(v);if(Array.isArray(o)?o.length:(o&&Object.keys(o).length))return false;}}}catch(e){return false;}return true;}
+function resetData(){try{['poem365-done','poem365-fav','poem365-dd','poem365-rev','poem365-badge','poem365-stk'].forEach(function(k){localStorage.removeItem(k);});}catch(e){}}
+function badgeTxt(){var m=$('#bdgM');var n=m&&m.querySelector('.bn'),q=m&&m.querySelector('.bq');var nm=n?n.textContent:'';
+ if(q)return ['시인 뱃지: '+nm,'시인의 시를 처음 필사하면 \'첫 만남\', 전부 필사하면 \'마스터\' 뱃지를 받아요.'];
+ return ['뱃지: '+nm,'필사 횟수나 연속 일수가 쌓이면 받아요.'];}
+var i=-1,root=$('#tourB'),cur=null,offc=null;
+function rect(el,cap){var r=el.getBoundingClientRect(),vh=innerHeight,h=Math.min(r.height,vh*(cap||.45));return{l:Math.max(4,r.left-4),t:Math.max(4,r.top-4),w:Math.min(innerWidth-8,r.width+8),h:h+8};}
+function place(){
+  var st=ST[i],el=st.sel?$(st.sel):null,k=[$('#k1'),$('#k2'),$('#k3'),$('#k4')],tc=$('#tc'),ring=$('#kr');
+  if(!el||!vis(el)){k[0].style.cssText='left:0;top:0;right:0;bottom:0';for(var j=1;j<4;j++)k[j].style.cssText='display:none';ring.style.display='none';tc.style.top='auto';tc.style.bottom='24px';return;}
+  var q=rect(el,st.cap);ring.style.display='block';
+  k[0].style.cssText='left:0;top:0;right:0;height:'+q.t+'px';
+  k[1].style.cssText='left:0;top:'+(q.t+q.h)+'px;right:0;bottom:0';
+  k[2].style.cssText='left:0;top:'+q.t+'px;width:'+q.l+'px;height:'+q.h+'px';
+  k[3].style.cssText='left:'+(q.l+q.w)+'px;top:'+q.t+'px;right:0;height:'+q.h+'px';
+  ring.style.cssText='display:block;left:'+q.l+'px;top:'+q.t+'px;width:'+q.w+'px;height:'+q.h+'px';
+  var below=(q.t+q.h/2)<innerHeight*.5;
+  if(below){tc.style.top='auto';tc.style.bottom='16px';}else{tc.style.bottom='auto';tc.style.top='16px';}
+}
+function end(done){root.classList.remove('on');document.body.classList.remove('touring');if(cur){cur();cur=null;}try{localStorage.setItem('poem365-tour','1');}catch(e){}
+  if(FIRST){resetData();location.reload();return;}if(!done){var sb=$('#setBox');if(sb&&!sb.classList.contains('hidden'))$('#setBtn').click();tab('#tab-today');}document.body.style.overflow='';}
+function go(n){
+  if(cur){cur();cur=null;}
+  if(i>=0&&ST[i].undo){try{ST[i].undo();}catch(e){}}
+  i=n;
+  if(i>=ST.length){end(true);return;}
+  var st=ST[i];
+  if(st.skipIf&&st.skipIf()){go(i+1);return;}
+  if(st.pre)st.pre();
+  var el=st.sel?$(st.sel):null;
+  if(st.sel&&!el){go(i+1);return;}
+  var live=!!st.on&&(FIRST||!st.data);
+  var tt=st.t,bb=st.b;if(st.dyn){var dd=st.dyn();tt=dd[0];bb=dd[1];}
+  if(st.data&&!FIRST)bb+=' (설명만 해요.)';
+  $('#tN').textContent=(i+1)+' / '+ST.length;$('#tH').textContent=tt;$('#tB').textContent=bb;
+  var ta=$('#tA');ta.textContent=live?(st.a||''):'';ta.style.display=live&&st.a?'block':'none';
+  $('#tNx').textContent=i===ST.length-1?'시작하기':(live?'건너뛰기':'다음');
+  $('#tSk').style.display=i===ST.length-1?'none':'';
+  root.classList.add('on');document.body.classList.add('touring');
+  setTimeout(function(){
+    var e2=st.sel?$(st.sel):null;
+    if(e2&&vis(e2)){var r=e2.getBoundingClientRect();var fixed=getComputedStyle(e2).position==='fixed';if(!fixed&&(r.top<60||r.top>innerHeight*.45)){e2.scrollIntoView({block:'start',behavior:'auto'});window.scrollBy(0,-90);}}
+    place();
+    if(live&&e2){var tg=st.on.indexOf('click:')===0?$(st.on.slice(6)):e2;var h=function(){setTimeout(function(){go(i+1);},450);};tg.addEventListener('click',h,{once:true});cur=function(){tg.removeEventListener('click',h);};}
+  },60);
+}
+function onR(){if(root.classList.contains('on'))place();}
+addEventListener('resize',onR);addEventListener('scroll',onR,true);
+$('#tNx').onclick=function(){go(i+1);};
+$('#tSk').onclick=function(){end(false);};
+window.hhTour=function(){FIRST=false;go(0);};
+var done=false;try{done=localStorage.getItem('poem365-tour')==='1';}catch(e){}
+if(!done)setTimeout(function(){FIRST=emptyData();go(0);},1400);
+var b=document.createElement('button');b.className='btn';b.type='button';b.textContent='사용법 다시 보기';b.style.marginLeft='8px';
+var sb=document.getElementById('setBtn');if(sb&&sb.parentNode)sb.parentNode.appendChild(b);
+b.onclick=function(){var s=$('#setBox');if(s&&!s.classList.contains('hidden'))$('#setBtn').click();window.scrollTo(0,0);FIRST=false;go(0);};
+})();
 </script>
 </body>
 </html>
