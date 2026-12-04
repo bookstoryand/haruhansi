@@ -154,6 +154,7 @@ textarea{width:100%;min-height:150px;border:1px solid var(--line);background:var
 .medals{display:flex;gap:14px;flex-wrap:wrap}
 .big{font-family:var(--serif);font-size:1.5rem;margin:6px 0}
 .note{color:var(--muted);font-size:.8rem;line-height:1.6;margin:0}
+.credit{margin:32px 0 8px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.78rem;line-height:1.8;text-align:center}
 .err{padding:16px;border:1px solid var(--seal);border-radius:8px;color:var(--seal)}
 .hidden{display:none}
 @media (max-width:420px){ .title{font-size:1.4rem} .row{grid-template-columns:2.6rem 1fr auto;padding:12px 10px} }
@@ -303,6 +304,7 @@ setTimeout(hide,1100);})();
       </section>
 <div class="setsec"><label for="adminCode" class="hint">관리자 코드</label><div class="stats"><input class="search" id="adminCode" type="password" autocomplete="off" style="flex:1"><button class="btn primary" id="adminOk" type="button">확인</button></div><div class="stats"><button class="btn hidden" id="adminOff" type="button">관리자 모드 끄기</button></div><p class="note" id="setMsg" role="status"></p></div></div>
 </div>
+<footer class="credit" id="credit"><div>만든 이: 최가인(250976) · AI독서리터러시 · 2026학년도 2학기</div><div>아이디어·기획·프롬프트: 최가인 / 구현 도구: Claude (Anthropic)</div></footer>
 
 <script>
 // PURE-START
